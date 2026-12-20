@@ -1,0 +1,128 @@
+---
+import { flagSvg } from "../../i18n/languages";
+import Base from "../../layouts/Base.astro";
+import { CASE_LANGS, CASE_STUDY, REPO_URL, type CaseLang, type Logo, type ToolIcon } from "../../i18n/caseStudy";
+import { toolPath } from "../../i18n/routes";
+
+export function getStaticPaths() {
+  return CASE_LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as CaseLang;
+const c = CASE_STUDY[lang];
+
+const logo = (l: Logo) => `/presentation/assets/logos/${l}.svg`;
+const svg = (body: string) =>
+  `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+const TOOL_ICONS: Record<ToolIcon, string> = {
+  quote: svg(`<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="m9 14 2 2 4-4"/>`),
+  rain: svg(`<path d="M7 15h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.5-1A4 4 0 0 0 7 15z"/><path d="m8 18-1 3M12 18l-1 3M16 18l-1 3"/>`),
+  invoice: svg(`<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>`),
+  letter: svg(`<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>`),
+};
+const CHANNEL_ICON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>`;
+const ARROW = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+---
+<Base lang={lang} title={c.metaTitle} description={c.intro} wide
+      alternates={Object.fromEntries(CASE_LANGS.map((x) => [x, `/${x}/case-study`]))}>
+  <article class="case">
+    <header class="case-hero">
+      <p class="case-kicker">{c.kicker}</p>
+      <h1>{c.title}</h1>
+      <p class="case-intro">{c.intro}</p>
+      <nav class="case-links">
+        <a href="/presentation/">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/></svg>
+          {c.links.slides}
+        </a>
+        <a href={REPO_URL}>
+          <img src={logo("github")} alt="" width="18" height="18" />
+          {c.links.code}
+        </a>
+      </nav>
+    </header>
+
+    <section class="case-section">
+      <h2>{c.toolsTitle}</h2>
+      <ul class="case-tools">
+        {c.tools.map((t) => (
+          <li class={t.target ? undefined : "is-stopped"}>
+            <span class="case-tool-icon"><Fragment set:html={TOOL_ICONS[t.icon]} /></span>
+            <div class="case-tool-head">
+              {t.target ? <a href={toolPath(t.tool, lang)}>{t.name}</a> : <span>{t.name}</span>}
+              {t.flags ? (
+                <small class="case-flags" role="img" aria-label={t.where} title={t.where}>{t.flags.map((f) => <Fragment set:html={flagSvg(f, 20)} />)}</small>
+              ) : <small>{t.where}</small>}
+            </div>
+            <p>{t.what}</p>
+            {t.channel && <p class="case-channel"><Fragment set:html={CHANNEL_ICON} />{t.channel}</p>}
+            {t.target ? (
+              <div class="case-rate">
+                <strong>{t.target}</strong><span>{c.targetLabel}</span>
+                <em>{c.killLabel} {t.kill}</em>
+              </div>
+            ) : (
+              <div class="case-rate"><em class="stopped">{c.stopped}</em></div>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p class="case-note">{c.toolsNote}</p>
+    </section>
+
+    <section class="case-section">
+      <h2>{c.pipeTitle}</h2>
+      <div class="flow">
+        {c.flow.map((n, i) => (
+          <>
+            {i > 0 && <span class="flow-wire" aria-hidden="true" />}
+            <div class="flow-node">
+              <img src={logo(n.logo)} alt="" width="30" height="30" />
+              <strong>{n.title}</strong>
+              <span>{n.text}</span>
+            </div>
+          </>
+        ))}
+        <svg class="flow-fan-wires" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 50 C20 50 20 12.5 40 12.5" /><path d="M0 50 C20 50 20 37.5 40 37.5" />
+          <path d="M0 50 C20 50 20 62.5 40 62.5" /><path d="M0 50 C20 50 20 87.5 40 87.5" />
+        </svg>
+        <span class="flow-wire flow-wire-fan" aria-hidden="true" />
+        <div class="flow-fan">
+          {c.fan.map((n) => (
+            <div class="flow-node sm">
+              <img src={logo(n.logo)} alt="" width="24" height="24" />
+              <strong>{n.title}</strong>
+              <span>{n.text}{n.code && <> <code>{n.code}</code></>}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section">
+      <h2>{c.stackTitle}</h2>
+      <div class="stack">
+        <ul class="stack-logos">
+          {c.stack.map((s) => (
+            <li>
+              <img src={logo(s.logo)} alt="" width="32" height="32" class={s.logo === "open-meteo" ? "raw" : undefined} />
+              <strong>{s.name}</strong>
+              <span>{s.text}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="stack-side">
+          <figure class="stack-gh">
+            <img src="/presentation/assets/screens/GitHub_Contribution_graphic.png" width="317" height="283" alt="" loading="lazy" />
+            <figcaption>{c.ghCaption}</figcaption>
+          </figure>
+          <p class="stack-deploy">
+            <span>{c.deploy[0]}</span><Fragment set:html={ARROW} /><span>{c.deploy[1]}</span><Fragment set:html={ARROW} /><span class="on">{c.deploy[2]}</span>
+          </p>
+          <p class="stack-credit">{c.logoCredit}</p>
+        </div>
+      </div>
+    </section>
+
+  </article>
+</Base>

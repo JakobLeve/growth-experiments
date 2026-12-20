@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import { LANGS, toolPath, type Lang, type Tool } from "../../i18n/routes";
+import { HOME_STRINGS, type HomeCard } from "../../i18n/homeStrings";
+import { caseStudyPath } from "../../i18n/caseStudy";
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const h = HOME_STRINGS[lang];
+
+const ICONS = {
+  rain: `<svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 30h20a8 8 0 0 0 0-16 11 11 0 0 0-21-2A8 8 0 0 0 14 30z"/><path d="M16 36l-2 5M24 36l-2 5M32 36l-2 5"/><path d="M4 46h40"/></svg>`,
+  invoice: `<svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4h18l8 8v32H12z"/><path d="M30 4v8h8"/><path d="M18 20h14M18 26h14M18 32h8"/><rect x="28" y="34" width="6" height="6"/><path d="M4 46h40"/></svg>`,
+  archive: `<svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="10" width="36" height="10"/><path d="M9 20v20h30V20"/><path d="M20 28h8"/><path d="M4 46h40"/></svg>`,
+};
+
+const sections: { n: string; icon: keyof typeof ICONS; head: { title: string; text: string }; cards: { tool: Tool; c: HomeCard }[] }[] = [
+  { n: "01", icon: "archive", head: h.earlier, cards: [{ tool: "quote_check", c: h.quote }, { tool: "payment_reminder", c: h.reminder }] },
+  { n: "02", icon: "rain", head: h.italy, cards: [{ tool: "cigo_report", c: h.cigo }] },
+  { n: "03", icon: "invoice", head: h.spain, cards: [{ tool: "verifactu_check", c: h.verifactu }] },
+];
+---
+<Base lang={lang} title={h.metaTitle} description={h.sub} alternates={Object.fromEntries(LANGS.map((l) => [l, `/${l}/`]))} wide>
+  <section class="hero">
+    <h1><strong>{h.titleBold}</strong><br /><span>{h.titleLight}{h.titleItalic && <> <em>{h.titleItalic}</em></>}</span></h1>
+    <p>{h.sub}</p>
+    <a class="case-link" href={caseStudyPath(lang)}>{h.caseLink} <span aria-hidden="true">→</span></a>
+  </section>
+  <div id="experiments">
+    {sections.map((sec) => (
+      <section class="tool-section">
+        <div class="tool-section-head">
+          <div class="icon-row"><Fragment set:html={ICONS[sec.icon]} /><span class="num">{sec.n}</span></div>
+          <h2>{sec.head.title}</h2>
+          <p>{sec.head.text}</p>
+        </div>
+        <div class="tool-cards">
+          {sec.cards.map(({ tool, c }) => (
+            <a class="tool-card" href={toolPath(tool, lang)}>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+              {c.note === "ended" && <span class="killed-tag card-tag">{h.ended}</span>}
+              <span class="open">{h.open} <span aria-hidden="true">→</span></span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

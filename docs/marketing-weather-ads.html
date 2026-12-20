@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wettergesteuerte Anzeigen</title>
+<style>
+  :root { --bg:#14161b; --card:#1f232a; --fg:#fff; --muted:rgba(255,255,255,.72); --line:rgba(255,255,255,.14); --accent:#D54B01; --warn:#ffbf5f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:300 16px/1.55 Roboto, system-ui, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1, h2 { font-family: Roboto, system-ui, sans-serif; font-weight: 500; letter-spacing: -.02em; }
+  h1 { font-size: 36px; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 32px 0 8px; }
+  p, li { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin: 16px 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  .ad { background:#fff; color:#202124; border-radius: 12px; padding: 14px 16px; font: 400 14px/1.4 Arial, sans-serif; }
+  .ad .s { font-size: 12px; color:#202124; } .ad .t { color:#1a0dab; font-size: 18px; margin: 4px 0; } .ad .d { color:#4d5156; }
+  .note { border-left: 3px solid var(--warn); padding-left: 12px; }
+  svg text { font-family: Roboto, system-ui, sans-serif; }
+  table { width:100%; border-collapse: collapse; } td, th { text-align:left; padding: 6px 8px; border-bottom: 1px solid var(--line); color: var(--muted); } th { color: var(--fg); font-weight: 500; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Wettergesteuerte Anzeigen für den CIGO-Bericht</h1>
+  <p>Konzept, kein laufender Test. Alle Zahlen sind Annahmen. Die Anzeigen baut Jakob selbst.</p>
+
+  <div class="card">
+    <strong>Die Idee in einem Satz:</strong>
+    <p>Die Werbung läuft verstärkt dort, wo gestern das Wetter den Bau gestoppt hat, und sagt das im Text.</p>
+  </div>
+
+  <h2>Ablauf an einem Tag</h2>
+  <div class="card">
+    <svg viewBox="0 0 940 330" width="100%" role="img" aria-label="Ablauf: Wetter von gestern je Provinz, Schwelle prüfen, Anzeigen anpassen, Besucher kommt zum CIGO-Werkzeug, E-Mail, Software-Test">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#D54B01"/></marker></defs>
+      <g fill="none" stroke="rgba(255,255,255,.25)">
+        <rect x="10" y="20" width="200" height="110" rx="14"/>
+        <rect x="250" y="20" width="200" height="110" rx="14"/>
+        <rect x="490" y="20" width="200" height="110" rx="14"/>
+        <rect x="730" y="20" width="200" height="110" rx="14"/>
+        <rect x="250" y="200" width="200" height="110" rx="14"/>
+        <rect x="490" y="200" width="200" height="110" rx="14"/>
+        <rect x="730" y="200" width="200" height="110" rx="14" stroke="#D54B01"/>
+      </g>
+      <g stroke="#D54B01" stroke-width="2" marker-end="url(#a)">
+        <line x1="212" y1="75" x2="246" y2="75"/><line x1="452" y1="75" x2="486" y2="75"/><line x1="692" y1="75" x2="726" y2="75"/>
+        <path d="M830 132 L830 165 L350 165 L350 196" fill="none"/>
+        <line x1="452" y1="255" x2="486" y2="255"/><line x1="692" y1="255" x2="726" y2="255"/>
+      </g>
+      <g fill="#fff" font-size="15" font-weight="500">
+        <text x="26" y="48">1. Mittwoch, 6 Uhr</text><text x="266" y="48">2. Schwelle prüfen</text><text x="506" y="48">3. Anzeigen anpassen</text><text x="746" y="48">4. Unternehmer sucht</text>
+        <text x="266" y="228">5. CIGO-Werkzeug</text><text x="506" y="228">6. E-Mail gegen Bericht</text><text x="746" y="228">7. Software-Test</text>
+      </g>
+      <g fill="rgba(255,255,255,.72)" font-size="13">
+        <text x="26" y="74">Google-Ads-Skript holt</text><text x="26" y="92">das Wetter von gestern</text><text x="26" y="110">je Provinz (Open-Meteo)</text>
+        <text x="266" y="74">Bergamo 14 mm: über 1 mm</text><text x="266" y="92">Brescia 0 mm: darunter</text><text x="266" y="110">Frost, Wind, Hitze ebenso</text>
+        <text x="506" y="74">Bergamo: Gebot +40 %,</text><text x="506" y="92">Text „Ieri pioggia a Bergamo?“</text><text x="506" y="110">Brescia: Normalwert</text>
+        <text x="746" y="74">„cassa integrazione</text><text x="746" y="92">pioggia edilizia“ und</text><text x="746" y="110">sieht die passende Anzeige</text>
+        <text x="266" y="254">Gemeinde, Tage antippen,</text><text x="266" y="272">ein Satz zur Arbeit,</text><text x="266" y="290">Ampel je Tag kostenlos</text>
+        <text x="506" y="254">fertiger Bericht für die</text><text x="506" y="272">INPS, Lead in HubSpot</text><text x="506" y="290">über n8n</text>
+        <text x="746" y="254">Nachfass-Mail mit</text><text x="746" y="272">7-Tage-Vorschau und</text><text x="746" y="290">Link zur Testphase</text>
+      </g>
+    </svg>
+  </div>
+
+  <h2>So sähe die Anzeige aus</h2>
+  <div class="grid">
+    <div class="card">
+      <p><strong>Bergamo, Tag nach Regen</strong> (Gebot erhöht, Ort und Ereignis per Anzeigenanpasser)</p>
+      <div class="ad"><div class="s">Gesponsert · tools.jakobleve.com</div><div class="t">Ieri pioggia a Bergamo? Relazione CIGO in 2 minuti</div><div class="d">Controlla se il meteo supera le soglie INPS e ricevi la relazione tecnica pronta. Gratis. Scadenza 31/12.</div></div>
+    </div>
+    <div class="card">
+      <p><strong>Brescia, trocken</strong> (Normalgebot, allgemeiner Text)</p>
+      <div class="ad"><div class="s">Gesponsert · tools.jakobleve.com</div><div class="t">Relazione tecnica CIGO eventi meteo</div><div class="d">Scegli il comune e i giorni di fermo: soglie INPS controllate, relazione pronta in 2 minuti. Gratis.</div></div>
+    </div>
+  </div>
+
+  <h2>Zwei Kanäle</h2>
+  <table>
+    <tr><th></th><th>Google-Suche</th><th>Meta (Facebook, Instagram)</th></tr>
+    <tr><td>Wann</td><td>ganzjährig, 20 bis 30 Provinzen in Norditalien</td><td>nur am Tag nach Regen, Frost oder Hitze, nur betroffene Provinzen</td></tr>
+    <tr><td>Rolle des Wetters</td><td>Gebotsaufschlag und Text</td><td>schaltet ein und aus: das ist der eigentliche Wettertest</td></tr>
+    <tr><td>Vergleich</td><td>keiner nötig</td><td>gleiche Kampagne ohne Wetterbedingung mit 20 % des Budgets</td></tr>
+    <tr><td>Technik</td><td>Google-Ads-Skript plus Anzeigenanpasser, kein n8n</td><td>Zeitplan per Meta-Schnittstelle oder täglich von Hand</td></tr>
+  </table>
+  <p class="note">Ehrlicher Einwand: Bei der Google-Suche bringt der Wetter-Schalter wenig, denn nach „cassa integrazione pioggia“ sucht ohnehin nur, wer einen Ausfall hatte. Er spart Budget bei allgemeinen Begriffen und macht den Text genauer. Bei Meta gibt es keine Suchabsicht, dort macht das Wetter den Unterschied.</p>
+
+  <h2>Angenommene Rechnung</h2>
+  <table>
+    <tr><th>Schritt</th><th>Annahme</th><th>Ergebnis</th></tr>
+    <tr><td>Budget</td><td>300 €, 1,00 € je Klick</td><td>300 Besucher</td></tr>
+    <tr><td>Ergebnis gesehen</td><td>60 %</td><td>180</td></tr>
+    <tr><td>E-Mail</td><td>25 % der Nutzer mit Ergebnis</td><td>45 Interessenten, rund 6,70 € je Interessent</td></tr>
+    <tr><td>Klick zum Software-Test</td><td>10 %</td><td>4 bis 5</td></tr>
+  </table>
+  <p class="note">Risiko Menge: Das Suchvolumen je Provinz ist vermutlich klein. Vorher mit dem Keyword-Planer prüfen (braucht ein Google-Ads-Konto). Wetterdaten von Open-Meteo sind kostenlos nur für nicht kommerzielle Nutzung, für echte Anzeigen braucht es den Bezahlplan oder ERA5.</p>
+</main>
+</body>
+</html>

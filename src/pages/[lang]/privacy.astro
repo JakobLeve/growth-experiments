@@ -1,0 +1,68 @@
+---
+import Base from "../../layouts/Base.astro";
+import { LANGS, type Lang } from "../../i18n/routes";
+import { IMPRINT_URL } from "../../config";
+import { t } from "../../i18n/strings";
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+
+const text: Record<Lang, { title: string; body: string[] }> = {
+  en: {
+    title: "Privacy notice",
+    body: [
+      "Controller: Jakob Stumpenhausen, see imprint. This is a case study prototype, not the service of any software company.",
+      "What you enter (invoice data, photos of a quote or invoice, a description of your work) is sent once to the AI provider Anthropic for processing and to Cloudflare, which hosts this site. It is not stored by us. Anthropic does not use API inputs for training under its commercial terms.",
+      "If you enter your email, we store it with the tool used, language, country, trade and size range in HubSpot (CRM) and send you the result via Resend. The data passes through an n8n server run by the controller. Legal basis: your request (Art. 6(1)(b) GDPR). If you tick the optional box, we may contact you about similar tools (Art. 6(1)(a) GDPR); you can withdraw at any time by replying to any email.",
+      "We count page usage with PostHog without cookies and without storing your IP address in our analysis.",
+      "CIGO report: the municipality you choose is sent to Open-Meteo (weather data provider) to look up its coordinates and weather. Dictation, if you use it, is handled by your browser's own speech service (for example Google or Apple), not by us.",
+      "Security check: Cloudflare Turnstile.",
+      "You can ask for access, correction or deletion at any time via the contact in the imprint. Data is deleted at the latest 6 months after the end of the application process.",
+    ],
+  },
+  it: {
+    title: "Informativa privacy",
+    body: [
+      "Titolare: Jakob Stumpenhausen, vedi note legali. Questo è un prototipo di un caso di studio, non un servizio di un'azienda di software.",
+      "I dati che inserisci (dati della fattura, foto di un preventivo o di una fattura, la descrizione del lavoro) vengono inviati una sola volta al fornitore di IA Anthropic per l'elaborazione e a Cloudflare, che ospita il sito. Non li conserviamo. Secondo i suoi termini commerciali, Anthropic non usa i dati inviati tramite API per l'addestramento.",
+      "Se inserisci la tua email, la conserviamo insieme allo strumento usato, lingua, paese, mestiere e fascia di importo in HubSpot (CRM) e ti inviamo il risultato tramite Resend. I dati passano da un server n8n gestito dal titolare. Base giuridica: la tua richiesta (art. 6, par. 1, lett. b GDPR). Se spunti la casella facoltativa, possiamo contattarti per strumenti simili (art. 6, par. 1, lett. a GDPR); puoi revocare il consenso in ogni momento rispondendo a una nostra email.",
+      "Misuriamo l'uso delle pagine con PostHog senza cookie e senza salvare il tuo indirizzo IP nelle analisi.",
+      "Relazione CIGO: il comune scelto viene inviato a Open-Meteo (fornitore di dati meteo) per ricavare coordinate e meteo. La dettatura, se la usi, è gestita dal servizio vocale del tuo browser (ad esempio Google o Apple), non da noi.",
+      "Controllo di sicurezza: Cloudflare Turnstile.",
+      "Puoi chiedere accesso, rettifica o cancellazione in ogni momento tramite il contatto nelle note legali. I dati vengono cancellati al più tardi 6 mesi dopo la fine della procedura di candidatura.",
+    ],
+  },
+  es: {
+    title: "Política de privacidad",
+    body: [
+      "Responsable: Jakob Stumpenhausen, ver aviso legal. Esto es un prototipo de un caso de estudio, no un servicio de ninguna empresa de software.",
+      "Lo que introduces (datos de la factura, fotos de un presupuesto o de una factura, la descripción del trabajo) se envía una sola vez al proveedor de IA Anthropic para procesarlo y a Cloudflare, que aloja este sitio. No lo guardamos. Según sus condiciones comerciales, Anthropic no usa los datos enviados por API para entrenar.",
+      "Si introduces tu email, lo guardamos junto con la herramienta usada, idioma, país, oficio y rango de importe en HubSpot (CRM) y te enviamos el resultado mediante Resend. Los datos pasan por un servidor n8n gestionado por el responsable. Base jurídica: tu solicitud (art. 6.1.b RGPD). Si marcas la casilla opcional, podemos contactarte sobre herramientas similares (art. 6.1.a RGPD); puedes retirar el consentimiento en cualquier momento respondiendo a cualquiera de nuestros emails.",
+      "Medimos el uso de las páginas con PostHog sin cookies y sin guardar tu dirección IP en los análisis.",
+      "Informe CIGO: el municipio elegido se envía a Open-Meteo (proveedor de datos meteorológicos) para obtener coordenadas y tiempo. El dictado, si lo usas, lo gestiona el servicio de voz de tu navegador (por ejemplo Google o Apple), no nosotros.",
+      "Comprobación de seguridad: Cloudflare Turnstile.",
+      "Puedes pedir acceso, rectificación o supresión en cualquier momento a través del contacto del aviso legal. Los datos se borran como máximo 6 meses después de terminar el proceso de candidatura.",
+    ],
+  },
+  de: {
+    title: "Datenschutzerklärung",
+    body: [
+      "Verantwortlich: Jakob Stumpenhausen, siehe Impressum. Dies ist ein Prototyp aus einer Fallstudie, kein Angebot eines Softwareunternehmens.",
+      "Was du eingibst (Rechnungsdaten, Fotos eines Angebots oder einer Rechnung, die Beschreibung deiner Arbeit), geht einmal zur Verarbeitung an den KI-Anbieter Anthropic und an Cloudflare, das diese Seite betreibt. Wir speichern es nicht. Anthropic nutzt Eingaben über die Schnittstelle nach seinen geschäftlichen Bedingungen nicht zum Training.",
+      "Wenn du deine E-Mail-Adresse eingibst, speichern wir sie mit dem genutzten Werkzeug, Sprache, Land, Gewerk und Betragsstufe in HubSpot (CRM) und schicken dir das Ergebnis über Resend. Die Daten laufen über einen n8n-Server des Verantwortlichen. Rechtsgrundlage: deine Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Wenn du das freiwillige Kästchen ankreuzt, dürfen wir dich zu ähnlichen Werkzeugen kontaktieren (Art. 6 Abs. 1 lit. a DSGVO); du kannst jederzeit widersprechen, indem du auf eine unserer E-Mails antwortest.",
+      "Wir zählen die Nutzung der Seiten mit PostHog ohne Cookies und ohne deine IP-Adresse in der Auswertung zu speichern.",
+      "CIGO-Bericht: Die gewählte Gemeinde geht an Open-Meteo (Anbieter von Wetterdaten), um Koordinaten und Wetter abzufragen. Das Diktat, falls du es nutzt, verarbeitet der Sprachdienst deines Browsers (etwa Google oder Apple), nicht wir.",
+      "Sicherheitsprüfung: Cloudflare Turnstile.",
+      "Du kannst jederzeit Auskunft, Berichtigung oder Löschung über den Kontakt im Impressum verlangen. Die Daten werden spätestens 6 Monate nach Ende des Bewerbungsverfahrens gelöscht.",
+    ],
+  },
+};
+const p = text[lang];
+---
+<Base lang={lang} title={p.title} description={p.title} alternates={Object.fromEntries(LANGS.map((l) => [l, `/${l}/privacy`]))}>
+  <h1>{p.title}</h1>
+  {p.body.map((para) => <p>{para}</p>)}
+  <p><a href={IMPRINT_URL}>{t(lang).common.imprint}</a></p>
+</Base>

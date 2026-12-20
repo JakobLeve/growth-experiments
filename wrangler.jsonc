@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "growth-experiments",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "binding": "ASSETS", "directory": "./dist" },
+  "kv_namespaces": [{ "binding": "RATE_LIMIT", "id": "<your-kv-namespace-id>" }],
+  "vars": { "PUBLIC_POSTHOG_KEY": "phc_replace_me", "PUBLIC_POSTHOG_HOST": "https://eu.i.posthog.com" },
+  "observability": { "enabled": true }
+}

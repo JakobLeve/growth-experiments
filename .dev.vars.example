@@ -1,0 +1,5 @@
+ANTHROPIC_API_KEY=sk-ant-replace_me
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+N8N_WEBHOOK_URL=https://n8n.example/webhook/lead
+N8N_WEBHOOK_SECRET=replace_me
+RESULT_SIGNING_SECRET=replace_me_with_32_random_bytes_hex

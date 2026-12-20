@@ -1,0 +1,40 @@
+---
+import Base from "../../layouts/Base.astro";
+import ReminderApp from "../../components/ReminderApp";
+import QuoteApp from "../../components/QuoteApp";
+import CigoApp from "../../components/CigoApp";
+import VerifactuApp from "../../components/VerifactuApp";
+import ToolExtras from "../../components/ToolExtras.astro";
+import { TOOLS, SLUGS, toolLangs, toolPath, type Lang, type Tool } from "../../i18n/routes";
+import { cigoT } from "../../i18n/cigoStrings";
+import { verifactuT } from "../../i18n/verifactuStrings";
+import { t } from "../../i18n/strings";
+import { plainTitle } from "../../lib/title";
+
+export function getStaticPaths() {
+  return TOOLS.flatMap((tool) => toolLangs(tool).map((lang) => ({ params: { lang, slug: SLUGS[tool][lang] }, props: { tool } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const { tool } = Astro.props as { tool: Tool };
+const s = t(lang);
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
+if (import.meta.env.PROD && !siteKey) {
+  throw new Error("PUBLIC_TURNSTILE_SITE_KEY is empty: set it in .env before building, otherwise no form can be sent.");
+}
+const meta: Record<Tool, { title: string; lead: string }> = {
+  quote_check: s.quote,
+  payment_reminder: s.reminder,
+  cigo_report: lang !== "es" ? cigoT(lang) : { title: "", lead: "" },
+  verifactu_check: lang !== "it" ? verifactuT(lang) : { title: "", lead: "" },
+};
+const title = plainTitle(meta[tool].title);
+const description = meta[tool].lead;
+---
+<Base lang={lang} title={title} tool description={description} alternates={Object.fromEntries(toolLangs(tool).map((l) => [l, toolPath(tool, l)]))}>
+  {tool === "payment_reminder" && <ReminderApp client:load lang={lang} siteKey={siteKey} />}
+  {tool === "quote_check" && <QuoteApp client:load lang={lang} siteKey={siteKey} />}
+  {tool === "cigo_report" && lang !== "es" && <CigoApp client:load lang={lang} siteKey={siteKey} />}
+  {tool === "verifactu_check" && lang !== "it" && <VerifactuApp client:load lang={lang} siteKey={siteKey} />}
+  <ToolExtras lang={lang} tool={tool} />
+</Base>
